@@ -95,12 +95,12 @@ class ExampleTest extends TestCase
     }
 
     /**
-     * Verifica que el login con la contraseña provisional (301006) autentique y redirija al dashboard.
+     * Verifica que el login con la contraseña provisional (301008) autentique y redirija al dashboard.
      */
     public function test_admin_login_succeeds_with_provisional_password(): void
     {
         $response = $this->post('/admin/login', [
-            'password' => '301006',
+            'password' => '301008',
         ]);
 
         $response->assertRedirect(route('admin.index'));
@@ -127,5 +127,26 @@ class ExampleTest extends TestCase
 
         $response->assertRedirect(route('admin.login'));
         $this->assertFalse(session('admin_authenticated', false));
+    }
+
+    /**
+     * Verifica que un usuario sin autenticar sea redirigido al intentar acceder al editor de página principal.
+     */
+    public function test_unauthenticated_user_is_redirected_from_home_editor(): void
+    {
+        $response = $this->get('/admin/pagina-principal');
+
+        $response->assertRedirect('/admin/login');
+    }
+
+    /**
+     * Verifica que un administrador autenticado pueda acceder a la maqueta del editor de página principal.
+     */
+    public function test_authenticated_admin_can_access_home_editor(): void
+    {
+        $response = $this->withSession(['admin_authenticated' => true])->get('/admin/pagina-principal');
+
+        $response->assertStatus(200);
+        $response->assertViewIs('admin.home-editor');
     }
 }

@@ -839,3 +839,555 @@ body.admin-body {
     font-size: 1.3rem;
   }
 }
+
+/* ==========================================================================
+   EDITOR DE PÁGINA PRINCIPAL (MODULAR, MINIMALISTA, MATERIAL UI)
+   ========================================================================== */
+.mui-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  margin-bottom: 4px;
+}
+
+.mui-breadcrumb a {
+  color: #0284c7;
+  text-decoration: none;
+}
+
+.mui-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.mui-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-mui-outlined {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: var(--admin-transition);
+}
+
+.btn-mui-outlined:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.btn-mui-contained {
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+  transition: var(--admin-transition);
+  cursor: pointer;
+}
+
+.btn-mui-contained:hover {
+  background: #0369a1;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.36);
+  transform: translateY(-1px);
+}
+
+/* Layout de 2 columnas: Rail modular izquierdo + Panel de edición derecho */
+.mui-editor-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Rail de módulos */
+.mui-section-rail {
+  background: var(--admin-card-bg);
+  border-radius: 18px;
+  box-shadow: var(--admin-card-shadow);
+  padding: 14px 12px;
+  position: sticky;
+  top: 78px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mui-rail-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+  padding: 4px 12px 10px;
+  margin: 0;
+}
+
+.mui-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mui-rail-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.mui-rail-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.mui-rail-btn.active {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+}
+
+.mui-rail-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mui-rail-btn-left span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mui-rail-icon {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+
+.mui-rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.mui-rail-dot.is-hidden {
+  background: #cbd5e1;
+}
+
+/* Superficie principal de edición Material UI */
+.mui-editor-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mui-module-panel {
+  display: none;
+  animation: muiFadeIn 0.2s ease-out;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mui-module-panel.active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@keyframes muiFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mui-card {
+  background: var(--admin-card-bg);
+  border-radius: 18px;
+  box-shadow: var(--admin-card-shadow);
+  padding: 22px 24px;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mui-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.mui-card-header > div {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.mui-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--admin-text-main);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mui-card-desc {
+  font-size: 0.8rem;
+  color: var(--admin-text-muted);
+  margin: 3px 0 0;
+}
+
+/* Campos Outlined estilo Material UI */
+.mui-field {
+  margin-bottom: 16px;
+}
+
+.mui-field:last-child {
+  margin-bottom: 0;
+}
+
+.mui-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.mui-input,
+.mui-textarea,
+.mui-select {
+  width: 100%;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  transition: var(--admin-transition);
+}
+
+.mui-input:focus,
+.mui-textarea:focus,
+.mui-select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.mui-helper {
+  font-size: 0.74rem;
+  color: var(--admin-text-muted);
+  margin-top: 5px;
+}
+
+/* Switch Material */
+.mui-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+.mui-switch-wrap .form-check-input {
+  width: 2.35em;
+  height: 1.25em;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.mui-switch-wrap .form-check-input:checked {
+  background-color: #0284c7;
+  border-color: #0284c7;
+}
+
+/* Tarjeta de vista previa multimedia */
+.mui-media-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mui-media-thumb {
+  width: 76px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.mui-media-thumb--contain {
+  object-fit: contain;
+  padding: 6px;
+  background: #0f172a;
+}
+
+.mui-media-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mui-media-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--admin-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mui-media-meta {
+  font-size: 0.74rem;
+  color: var(--admin-text-muted);
+}
+
+.btn-mui-tonal {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+  border: none;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.btn-mui-tonal:hover {
+  background: rgba(2, 132, 199, 0.18);
+  color: #0369a1;
+}
+
+/* Lista modular de elementos (Enlaces, Cenotes, Monumentos, Galería) */
+.mui-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mui-list-row {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: var(--admin-transition);
+}
+
+.mui-list-row:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.mui-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mui-drag-handle {
+  color: #94a3b8;
+  font-size: 1rem;
+  cursor: grab;
+}
+
+.mui-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-mui-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--admin-transition);
+}
+
+.btn-mui-icon:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Snackbar flotante estilo Material UI */
+.mui-snackbar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1080;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mui-snackbar.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Responsividad del Editor Modular */
+@media (max-width: 991.98px) {
+  .mui-editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .mui-section-rail {
+    position: static;
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .mui-rail-list {
+    flex-direction: row;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mui-rail-btn {
+    width: auto;
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .mui-header-actions {
+    width: 100%;
+  }
+
+  .mui-header-actions > a,
+  .mui-header-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .mui-card {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .mui-media-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mui-media-card .btn-mui-tonal {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mui-list-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mui-row-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mui-row-actions {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+  }
+
+  .mui-snackbar {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}

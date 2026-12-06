@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\HomeEditorController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Middleware\AdminAuthMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,8 @@ Route::match(['get', 'post'], '/admin/logout', [AdminAuthController::class, 'log
 Route::middleware(['admin.auth'])->group(function () {
     Route::view('/admin', 'admin.index')->name('admin.index');
     Route::view('/admin/dashboard', 'admin.index')->name('admin.dashboard');
+    Route::get('/admin/pagina-principal', [HomeEditorController::class, 'edit'])->name('admin.home.edit');
+    Route::put('/admin/pagina-principal/secciones/{slug}', [HomeEditorController::class, 'updateSection'])->name('admin.home.section.update');
 });
 
 // Rutas dinámicas para páginas del equipo (resources/views/pages/*.blade.php)

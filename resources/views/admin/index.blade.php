@@ -147,6 +147,12 @@
           </div>
           <span>Dashboard</span>
         </a>
+        <a href="{{ route('admin.home.edit') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-slate">
+            <i class="bi bi-layout-text-window-reverse"></i>
+          </div>
+          <span>Página Principal</span>
+        </a>
       </div>
 
       <!-- Sección Módulos de Gestión -->
@@ -375,12 +381,14 @@
             <div class="stat-icon-wrapper color-slate">
               <i class="bi bi-layout-text-window-reverse"></i>
             </div>
-            <a href="{{ route('home') }}" target="_blank" class="stat-link-icon" title="Ir al sitio público">
+            <a href="{{ route('admin.home.edit') }}" class="stat-link-icon" title="Administrar página principal">
               <i class="bi bi-box-arrow-up-right"></i>
             </a>
           </div>
           <div>
-            <div class="stat-label" style="font-size: 0.98rem;">Administrar pagina principal.</div>
+            <a href="{{ route('admin.home.edit') }}" class="text-decoration-none">
+              <div class="stat-label" style="font-size: 0.98rem;">Administrar pagina principal.</div>
+            </a>
           </div>
         </article>
 
