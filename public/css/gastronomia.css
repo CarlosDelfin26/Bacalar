@@ -1,0 +1,373 @@
+
+/* ==========================================================
+   BACALAR TOURISM — GASTRONOMIA.CSS
+   Estilos exclusivos del módulo de Gastronomía
+   ========================================================== */
+
+
+/* ==========================================================
+   1. ENCABEZADO PRINCIPAL
+   ========================================================== */
+
+.gastronomia-page .gastronomia-hero,
+.gastronomia-page .gastronomia-hero .hero-content {
+    min-height: 700px;
+}
+
+/* Ajuste de la fotografía principal */
+
+.gastronomia-page .gastronomia-hero .hero-bg-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Contraste del encabezado */
+
+.gastronomia-page .gastronomia-hero .hero-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(11, 37, 69, 0.35) 0%,
+        rgba(11, 37, 69, 0.25) 45%,
+        rgba(11, 37, 69, 0.65) 100%
+    );
+}
+
+/* Fondo para mejorar la visibilidad de los logos */
+
+.gastronomia-page .hero-brand-group {
+    padding: 12px 18px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius-sm);
+    width: fit-content;
+}
+
+/* Contenido central */
+
+.gastronomia-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--color-white);
+    gap: 16px;
+    padding: 0 12px;
+}
+
+.gastronomia-hero-copy h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--color-white);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+}
+
+.gastronomia-hero-copy p {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--color-white);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.gastronomia-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-teal);
+}
+
+
+/* ==========================================================
+   2. DESPLAZAMIENTO INTERNO
+   ========================================================== */
+
+.gastronomia-page main section {
+    scroll-margin-top: 96px;
+}
+
+
+/* ==========================================================
+   3. INTRODUCCIÓN Y PLATILLOS
+   ========================================================== */
+
+.gastronomia-intro {
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.gastronomia-platillos {
+    background-color: var(--color-white);
+}
+
+.gastronomia-page .monument-card {
+    min-width: 0;
+}
+
+.gastronomia-page .monument-card-media {
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   4. FOTOGRAFÍAS Y ESPACIOS RESERVADOS
+   ========================================================== */
+
+/* Espacio visible mientras se carga una fotografía */
+
+.gastronomia-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    padding: 20px;
+    overflow: hidden;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-ice-blue),
+        #b9d9e6
+    );
+
+    color: var(--color-primary-dark);
+}
+
+.gastronomia-placeholder span {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+/* Fotografía cargada correctamente */
+
+.gastronomia-placeholder.has-image {
+    padding: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.gastronomia-placeholder.has-image span {
+    display: none;
+}
+
+/* Fotografías dentro de tarjetas con overlay */
+
+.gastronomia-page .media-card > .gastronomia-placeholder {
+    position: absolute;
+    inset: 0;
+
+    background-color: var(--color-nav-blue);
+
+    background-image: linear-gradient(
+        135deg,
+        var(--color-nav-blue),
+        var(--color-primary-dark)
+    );
+
+    transition: transform 0.6s ease;
+}
+
+/* Animación exclusiva para dispositivos con cursor */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .gastronomia-page .media-card:hover
+    > .gastronomia-placeholder.has-image {
+        transform: scale(1.045);
+    }
+
+}
+
+
+/* ==========================================================
+   5. TEXTOS SOBRE FONDOS OSCUROS
+   ========================================================== */
+
+.gastronomia-text-light {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ==========================================================
+   6. FILTROS GASTRONÓMICOS
+   ========================================================== */
+
+.gastronomia-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.gastronomia-page .filtro-btn {
+    min-height: 44px;
+    padding: 12px 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill);
+
+    background: transparent;
+    color: var(--color-white);
+
+    font-family: var(--font-sans);
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Estado seleccionado */
+
+.gastronomia-page .filtro-btn.active {
+    background-color: var(--color-accent-teal);
+    border-color: var(--color-accent-teal);
+    color: var(--color-primary-dark);
+}
+
+/* Estado al pasar el cursor */
+
+@media (hover: hover) {
+
+    .gastronomia-page .filtro-btn:hover {
+        background-color: var(--color-accent-teal);
+        border-color: var(--color-accent-teal);
+        color: var(--color-primary-dark);
+    }
+
+}
+
+/* Navegación mediante teclado */
+
+.gastronomia-page .filtro-btn:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* Ocultar tarjetas que no coinciden con el filtro */
+
+.gastronomia-page [data-category][hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   7. ENLACES A MAPAS
+   ========================================================== */
+
+.gastronomia-map-link {
+    align-self: flex-start;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent-teal);
+    text-decoration: none;
+}
+
+.gastronomia-map-link:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+}
+
+.gastronomia-map-link:focus-visible {
+    outline: 2px solid var(--color-accent-teal);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   8. DISEÑO RESPONSIVO — TABLETAS
+   ========================================================== */
+
+@media (max-width: 991.98px) {
+
+    .gastronomia-page .monuments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gastronomia-page .gastronomia-hero,
+    .gastronomia-page .gastronomia-hero .hero-content {
+        min-height: 650px;
+    }
+
+}
+
+
+/* ==========================================================
+   9. DISEÑO RESPONSIVO — CELULARES
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    .gastronomia-page .gastronomia-hero,
+    .gastronomia-page .gastronomia-hero .hero-content {
+        min-height: 560px;
+    }
+
+    .gastronomia-page .hero-brand-group {
+        padding: 8px 12px;
+    }
+
+    .gastronomia-hero-copy h1 {
+        font-size: clamp(2.5rem, 10vw, 4.5rem);
+    }
+
+    .gastronomia-hero-copy p {
+        font-size: 1rem;
+    }
+
+    .gastronomia-kicker {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+    }
+
+    .gastronomia-page main section {
+        scroll-margin-top: 76px;
+    }
+
+    .gastronomia-page .monuments-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gastronomia-page .monument-card-media {
+        height: 240px;
+    }
+
+    .gastronomia-filtros {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .gastronomia-page .filtro-btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   10. ACCESIBILIDAD
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gastronomia-page .media-card > .gastronomia-placeholder,
+    .gastronomia-page .filtro-btn {
+        transition: none;
+    }
+
+    .gastronomia-page .media-card:hover
+    > .gastronomia-placeholder {
+        transform: none;
+    }
+
+}
