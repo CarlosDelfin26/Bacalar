@@ -371,3 +371,257 @@
     }
 
 }
+/* ==================================================
+   CRÉDITOS Y LICENCIAS DE IMÁGENES
+   ================================================== */
+
+.gastronomia-footer-credits {
+    color: var(--color-accent-teal);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: var(--transition-smooth);
+}
+
+.gastronomia-footer-credits:hover {
+    color: var(--color-white);
+}
+
+.gastronomia-footer-credits:focus-visible {
+    outline: 2px solid var(--color-accent-teal);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+/* ==========================================================
+   12. PÁGINA DE CRÉDITOS Y LICENCIAS
+   ========================================================== */
+
+/* Configuración general */
+
+.creditos-page {
+    margin: 0;
+    background-color: var(--color-bg-light);
+    color: var(--color-primary-dark);
+    font-family: var(--font-body);
+}
+
+/* Encabezado principal */
+
+.creditos-page .creditos-header {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.creditos-page .creditos-eyebrow {
+    color: var(--color-accent-teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.creditos-page .creditos-header h1 {
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.creditos-page .creditos-header p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.creditos-page .creditos-header .creditos-eyebrow {
+    color: var(--color-accent-teal);
+}
+
+/* Contenedor principal */
+
+.creditos-page .creditos-container {
+    max-width: 1336px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+/* Introducción */
+
+.creditos-page .creditos-intro {
+    margin-bottom: 36px;
+}
+
+.creditos-page .creditos-intro h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--color-primary-dark);
+    margin-bottom: 15px;
+}
+
+.creditos-page .creditos-intro p {
+    line-height: 1.8;
+}
+
+/* Cuadrícula de tarjetas */
+
+.creditos-page .creditos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Tarjetas individuales */
+
+.creditos-page .credito-card {
+    min-width: 0;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+}
+
+/* Fotografías */
+
+.creditos-page .credito-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Logotipos institucionales */
+
+.creditos-page .credito-card img[src^="logo-"] {
+    object-fit: contain;
+    padding: 25px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Información de las imágenes */
+
+.creditos-page .credito-info {
+    padding: 24px;
+}
+
+.creditos-page .credito-info h2 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--color-primary-dark);
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.creditos-page .credito-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Enlaces */
+
+.creditos-page .credito-info a {
+    color: var(--color-brand-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.creditos-page .credito-info a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Botón de regreso */
+
+.creditos-page .creditos-regreso {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.creditos-page .creditos-regreso a {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.creditos-page .creditos-regreso a:hover {
+    background-color: var(--color-accent-teal);
+    color: var(--color-primary-dark);
+}
+
+/* Pie de página */
+
+.creditos-page .creditos-footer {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.creditos-page .creditos-footer p {
+    color: #ffffff;
+    margin: 5px 0;
+}
+
+/* Accesibilidad */
+
+.creditos-page a:focus-visible {
+    outline: 3px solid var(--color-sky-blue);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Diseño responsivo para tabletas */
+
+@media (max-width: 991.98px) {
+
+    .creditos-page .creditos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Diseño responsivo para celulares */
+
+@media (max-width: 575.98px) {
+
+    .creditos-page .creditos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .creditos-page .creditos-container {
+        padding: 35px 16px;
+    }
+
+    .creditos-page .creditos-header {
+        padding: 40px 20px;
+    }
+
+    .creditos-page .credito-card img {
+        height: 220px;
+    }
+
+    .creditos-page .credito-info {
+        padding: 20px;
+    }
+
+}
+
+/* Reducción de animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .creditos-page .creditos-regreso a {
+        transition: none;
+    }
+
+}

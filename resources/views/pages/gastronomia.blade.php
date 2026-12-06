@@ -701,7 +701,7 @@
 
             <div class="footer-bottom">
 
-                <div class="footer-legal">
+               <div class="footer-legal">
 
                     <span>
                         © <span id="footer-year">2026</span>
@@ -712,6 +712,14 @@
                         Proyecto realizado por estudiantes de la
                         Universidad Politécnica de Bacalar.
                     </span>
+
+                    <!-- Créditos y licencias de las fotografías -->
+                    <a href="href="{{ asset('img/gastronomia/creditos.html') }}"
+                    class="gastronomia-footer-credits"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        Créditos y licencias de imágenes
+                    </a>
 
                 </div>
 
