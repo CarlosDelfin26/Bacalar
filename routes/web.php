@@ -56,27 +56,36 @@ Route::middleware(['admin.auth'])->group(function () {
 });
 
 // Rutas dinámicas para páginas del equipo (resources/views/pages/*.blade.php)
+Route::redirect('/pages/pages/{page}', '/pages/{page}');
+
 Route::get('/pages/{page}', function (string $page) {
     $slug = str_replace('.html', '', $page);
-    $view = 'pages.' . $slug;
 
-    if (view()->exists($view)) {
-        return view($view);
+    if ($slug === 'consejos-recomendaciones') {
+        $htmlPath = resource_path('views/pages/consejos_recomendaciones/consejos-recomendaciones.html');
+        if (file_exists($htmlPath)) {
+            return response()->file($htmlPath, ['Content-Type' => 'text/html; charset=UTF-8']);
+        }
     }
 
-    $htmlPath = resource_path('views/pages/consejos_recomendaciones/' . $slug . '.html');
-    if ($slug === 'consejos-recomendaciones' && file_exists($htmlPath)) {
-        return response()->file($htmlPath, ['Content-Type' => 'text/html; charset=UTF-8']);
+    $view = 'pages.' . $slug;
+    if (view()->exists($view)) {
+        return view($view);
     }
 
     abort(404);
 })->name('pages.show');
 
-// Rutas auxiliares de assets para compatibilidad en el pipeline de tests
+// Rutas auxiliares de assets para compatibilidad en el pipeline de tests y subpáginas
 Route::get('/css/{file}', function (string $file) {
-    $path = public_path('css/' . $file);
-    if (file_exists($path)) {
-        return response()->file($path, ['Content-Type' => 'text/css; charset=UTF-8']);
+    $candidates = [
+        public_path('css/' . $file),
+        public_path('css/css_consejos_recomendaciones/' . $file),
+    ];
+    foreach ($candidates as $path) {
+        if (file_exists($path)) {
+            return response()->file($path, ['Content-Type' => 'text/css; charset=UTF-8']);
+        }
     }
     abort(404);
 })->where('file', '.*');
@@ -90,9 +99,14 @@ Route::get('/js/{file}', function (string $file) {
 })->where('file', '.*');
 
 Route::get('/img/{file}', function (string $file) {
-    $path = public_path('img/' . $file);
-    if (file_exists($path)) {
-        return response()->file($path);
+    $candidates = [
+        public_path('img/' . $file),
+        public_path('img/img_consejos_recomendaciones/' . $file),
+    ];
+    foreach ($candidates as $path) {
+        if (file_exists($path)) {
+            return response()->file($path);
+        }
     }
     abort(404);
 })->where('file', '.*');
