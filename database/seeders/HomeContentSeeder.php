@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Cenote;
+use App\Models\GalleryItem;
 use App\Models\HomeSection;
 use App\Models\Monument;
 use App\Models\NavigationLink;
@@ -201,6 +202,19 @@ class HomeContentSeeder extends Seeder
 
         foreach ($monuments as $monument) {
             Monument::updateOrCreate(['slug' => $monument['slug']], $monument + ['is_active' => true]);
+        }
+
+        $galleryItems = [
+            ['title' => 'Laguna aérea', 'image_path' => 'img/gallery/gallery-laguna-aerea.webp', 'caption' => 'Vista panorámica de los siete colores', 'sort_order' => 1],
+            ['title' => 'Fuerte de San Felipe', 'image_path' => 'img/gallery/gallery-fuerte.webp', 'caption' => 'Patrimonio histórico frente a la laguna', 'sort_order' => 2],
+            ['title' => 'Cenote cristalino', 'image_path' => 'img/gallery/gallery-card-cenote.webp', 'caption' => 'Aguas profundas y tranquilas', 'sort_order' => 3],
+            ['title' => 'Pueblo Mágico', 'image_path' => 'img/gallery/gallery-card-pueblo.webp', 'caption' => 'Arquitectura y vida cotidiana', 'sort_order' => 4],
+        ];
+
+        if (GalleryItem::count() === 0) {
+            foreach ($galleryItems as $item) {
+                GalleryItem::create($item + ['is_active' => true]);
+            }
         }
     }
 }

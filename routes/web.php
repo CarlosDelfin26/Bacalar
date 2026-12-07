@@ -31,8 +31,28 @@ Route::match(['get', 'post'], '/admin/logout', [AdminAuthController::class, 'log
 Route::middleware(['admin.auth'])->group(function () {
     Route::view('/admin', 'admin.index')->name('admin.index');
     Route::view('/admin/dashboard', 'admin.index')->name('admin.dashboard');
-    Route::get('/admin/pagina-principal', [HomeEditorController::class, 'edit'])->name('admin.home.edit');
-    Route::put('/admin/pagina-principal/secciones/{slug}', [HomeEditorController::class, 'updateSection'])->name('admin.home.section.update');
+
+    Route::prefix('/admin/pagina-principal')->name('admin.home.')->group(function () {
+        Route::get('/', [HomeEditorController::class, 'edit'])->name('edit');
+        Route::put('/secciones/{slug}', [HomeEditorController::class, 'updateSection'])->name('section.update');
+        Route::patch('/secciones/{slug}/visibilidad', [HomeEditorController::class, 'toggleSectionVisibility'])->name('section.visibility');
+
+        Route::post('/enlaces', [HomeEditorController::class, 'storeLink'])->name('links.store');
+        Route::put('/enlaces/{link}', [HomeEditorController::class, 'updateLink'])->name('links.update');
+        Route::delete('/enlaces/{link}', [HomeEditorController::class, 'destroyLink'])->name('links.destroy');
+
+        Route::post('/cenotes', [HomeEditorController::class, 'storeCenote'])->name('cenotes.store');
+        Route::put('/cenotes/{cenote}', [HomeEditorController::class, 'updateCenote'])->name('cenotes.update');
+        Route::delete('/cenotes/{cenote}', [HomeEditorController::class, 'destroyCenote'])->name('cenotes.destroy');
+
+        Route::post('/monumentos', [HomeEditorController::class, 'storeMonument'])->name('monuments.store');
+        Route::put('/monumentos/{monument}', [HomeEditorController::class, 'updateMonument'])->name('monuments.update');
+        Route::delete('/monumentos/{monument}', [HomeEditorController::class, 'destroyMonument'])->name('monuments.destroy');
+
+        Route::post('/galeria', [HomeEditorController::class, 'storeGalleryItem'])->name('gallery.store');
+        Route::put('/galeria/{galleryItem}', [HomeEditorController::class, 'updateGalleryItem'])->name('gallery.update');
+        Route::delete('/galeria/{galleryItem}', [HomeEditorController::class, 'destroyGalleryItem'])->name('gallery.destroy');
+    });
 });
 
 // Rutas dinámicas para páginas del equipo (resources/views/pages/*.blade.php)
