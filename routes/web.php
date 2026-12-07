@@ -64,6 +64,11 @@ Route::get('/pages/{page}', function (string $page) {
         return view($view);
     }
 
+    $htmlPath = resource_path('views/pages/consejos_recomendaciones/' . $slug . '.html');
+    if ($slug === 'consejos-recomendaciones' && file_exists($htmlPath)) {
+        return response()->file($htmlPath, ['Content-Type' => 'text/html; charset=UTF-8']);
+    }
+
     abort(404);
 })->name('pages.show');
 
