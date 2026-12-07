@@ -127,25 +127,25 @@
             <a href="#monumentos" class="nav-link-sec" role="menuitem" data-spy="monumentos">Monumentos</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/comunidades.html" class="nav-link-sec" role="menuitem" data-spy="comunidades">Comunidades</a>
+            <a href="resources/views/pages/Comunidades/comunidades.blade.html" class="nav-link-sec" role="menuitem" data-spy="comunidades">Comunidades</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/cultura-tradiciones.html" class="nav-link-sec" role="menuitem">Cultura y tradiciones</a>
+            <a href="resources/views/pages/Cultura/cultura-tradiciones.blade.html" class="nav-link-sec" role="menuitem">Cultura y tradiciones</a>
           </li>
           <li class="secondary-nav-item" role="none">
             <a href="#naturaleza" class="nav-link-sec" role="menuitem">Atractivos</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/consejos-recomendaciones.html" class="nav-link-sec" role="menuitem">Consejos</a>
+            <a href="resources/views/pages/Consejos/consejos-recomendaciones.blade.html" class="nav-link-sec" role="menuitem">Consejos</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/gastronomia.html" class="nav-link-sec" role="menuitem">Gastronomía</a>
+            <a href="resources/views/pages/Gastronomia/gastronomia.blade.html" class="nav-link-sec" role="menuitem">Gastronomía</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/actividades-recreativas.html" class="nav-link-sec" role="menuitem">Actividades recreativas</a>
+            <a href="resources/views/pages/Actividades/actividades-recreativas.blade.html" class="nav-link-sec" role="menuitem">Actividades recreativas</a>
           </li>
           <li class="secondary-nav-item" role="none">
-            <a href="pages/compras-souvenirs.html" class="nav-link-sec" role="menuitem" data-spy="experiencias">Compras</a>
+            <a href="resources/views/pages/Compras/compras-souvenirs.blade.html" class="nav-link-sec" role="menuitem" data-spy="experiencias">Compras</a>
           </li>
         </ul>
       </div>
