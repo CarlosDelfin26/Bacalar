@@ -1,0 +1,627 @@
+
+/* ==========================================================
+   BACALAR TOURISM — GASTRONOMIA.CSS
+   Estilos exclusivos del módulo de Gastronomía
+   ========================================================== */
+
+
+/* ==========================================================
+   1. ENCABEZADO PRINCIPAL
+   ========================================================== */
+
+.gastronomia-page .gastronomia-hero,
+.gastronomia-page .gastronomia-hero .hero-content {
+    min-height: 700px;
+}
+
+/* Ajuste de la fotografía principal */
+
+.gastronomia-page .gastronomia-hero .hero-bg-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Contraste del encabezado */
+
+.gastronomia-page .gastronomia-hero .hero-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(11, 37, 69, 0.35) 0%,
+        rgba(11, 37, 69, 0.25) 45%,
+        rgba(11, 37, 69, 0.65) 100%
+    );
+}
+
+/* Fondo para mejorar la visibilidad de los logos */
+
+.gastronomia-page .hero-brand-group {
+    padding: 12px 18px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius-sm);
+    width: fit-content;
+}
+
+/* Contenido central */
+
+.gastronomia-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--color-white);
+    gap: 16px;
+    padding: 0 12px;
+}
+
+.gastronomia-hero-copy h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--color-white);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+}
+
+.gastronomia-hero-copy p {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    color: var(--color-white);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.gastronomia-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-teal);
+}
+
+
+/* ==========================================================
+   2. DESPLAZAMIENTO INTERNO
+   ========================================================== */
+
+.gastronomia-page main section {
+    scroll-margin-top: 96px;
+}
+
+
+/* ==========================================================
+   3. INTRODUCCIÓN Y PLATILLOS
+   ========================================================== */
+
+.gastronomia-intro {
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.gastronomia-platillos {
+    background-color: var(--color-white);
+}
+
+.gastronomia-page .monument-card {
+    min-width: 0;
+}
+
+.gastronomia-page .monument-card-media {
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   4. FOTOGRAFÍAS Y ESPACIOS RESERVADOS
+   ========================================================== */
+
+/* Espacio visible mientras se carga una fotografía */
+
+.gastronomia-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    padding: 20px;
+    overflow: hidden;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--color-ice-blue),
+        #b9d9e6
+    );
+
+    color: var(--color-primary-dark);
+}
+
+.gastronomia-placeholder span {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+}
+
+/* Fotografía cargada correctamente */
+
+.gastronomia-placeholder.has-image {
+    padding: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.gastronomia-placeholder.has-image span {
+    display: none;
+}
+
+/* Fotografías dentro de tarjetas con overlay */
+
+.gastronomia-page .media-card > .gastronomia-placeholder {
+    position: absolute;
+    inset: 0;
+
+    background-color: var(--color-nav-blue);
+
+    background-image: linear-gradient(
+        135deg,
+        var(--color-nav-blue),
+        var(--color-primary-dark)
+    );
+
+    transition: transform 0.6s ease;
+}
+
+/* Animación exclusiva para dispositivos con cursor */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .gastronomia-page .media-card:hover
+    > .gastronomia-placeholder.has-image {
+        transform: scale(1.045);
+    }
+
+}
+
+
+/* ==========================================================
+   5. TEXTOS SOBRE FONDOS OSCUROS
+   ========================================================== */
+
+.gastronomia-text-light {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ==========================================================
+   6. FILTROS GASTRONÓMICOS
+   ========================================================== */
+
+.gastronomia-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 36px;
+}
+
+.gastronomia-page .filtro-btn {
+    min-height: 44px;
+    padding: 12px 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-pill);
+
+    background: transparent;
+    color: var(--color-white);
+
+    font-family: var(--font-sans);
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Estado seleccionado */
+
+.gastronomia-page .filtro-btn.active {
+    background-color: var(--color-accent-teal);
+    border-color: var(--color-accent-teal);
+    color: var(--color-primary-dark);
+}
+
+/* Estado al pasar el cursor */
+
+@media (hover: hover) {
+
+    .gastronomia-page .filtro-btn:hover {
+        background-color: var(--color-accent-teal);
+        border-color: var(--color-accent-teal);
+        color: var(--color-primary-dark);
+    }
+
+}
+
+/* Navegación mediante teclado */
+
+.gastronomia-page .filtro-btn:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* Ocultar tarjetas que no coinciden con el filtro */
+
+.gastronomia-page [data-category][hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   7. ENLACES A MAPAS
+   ========================================================== */
+
+.gastronomia-map-link {
+    align-self: flex-start;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent-teal);
+    text-decoration: none;
+}
+
+.gastronomia-map-link:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+}
+
+.gastronomia-map-link:focus-visible {
+    outline: 2px solid var(--color-accent-teal);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   8. DISEÑO RESPONSIVO — TABLETAS
+   ========================================================== */
+
+@media (max-width: 991.98px) {
+
+    .gastronomia-page .monuments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gastronomia-page .gastronomia-hero,
+    .gastronomia-page .gastronomia-hero .hero-content {
+        min-height: 650px;
+    }
+
+}
+
+
+/* ==========================================================
+   9. DISEÑO RESPONSIVO — CELULARES
+   ========================================================== */
+
+@media (max-width: 767.98px) {
+
+    .gastronomia-page .gastronomia-hero,
+    .gastronomia-page .gastronomia-hero .hero-content {
+        min-height: 560px;
+    }
+
+    .gastronomia-page .hero-brand-group {
+        padding: 8px 12px;
+    }
+
+    .gastronomia-hero-copy h1 {
+        font-size: clamp(2.5rem, 10vw, 4.5rem);
+    }
+
+    .gastronomia-hero-copy p {
+        font-size: 1rem;
+    }
+
+    .gastronomia-kicker {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+    }
+
+    .gastronomia-page main section {
+        scroll-margin-top: 76px;
+    }
+
+    .gastronomia-page .monuments-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gastronomia-page .monument-card-media {
+        height: 240px;
+    }
+
+    .gastronomia-filtros {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .gastronomia-page .filtro-btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================================
+   10. ACCESIBILIDAD
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gastronomia-page .media-card > .gastronomia-placeholder,
+    .gastronomia-page .filtro-btn {
+        transition: none;
+    }
+
+    .gastronomia-page .media-card:hover
+    > .gastronomia-placeholder {
+        transform: none;
+    }
+
+}
+/* ==================================================
+   CRÉDITOS Y LICENCIAS DE IMÁGENES
+   ================================================== */
+
+.gastronomia-footer-credits {
+    color: var(--color-accent-teal);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: var(--transition-smooth);
+}
+
+.gastronomia-footer-credits:hover {
+    color: var(--color-white);
+}
+
+.gastronomia-footer-credits:focus-visible {
+    outline: 2px solid var(--color-accent-teal);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+/* ==========================================================
+   12. PÁGINA DE CRÉDITOS Y LICENCIAS
+   ========================================================== */
+
+/* Configuración general */
+
+.creditos-page {
+    margin: 0;
+    background-color: var(--color-bg-light);
+    color: var(--color-primary-dark);
+    font-family: var(--font-body);
+}
+
+/* Encabezado principal */
+
+.creditos-page .creditos-header {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.creditos-page .creditos-eyebrow {
+    color: var(--color-accent-teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.creditos-page .creditos-header h1 {
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.creditos-page .creditos-header p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.creditos-page .creditos-header .creditos-eyebrow {
+    color: var(--color-accent-teal);
+}
+
+/* Contenedor principal */
+
+.creditos-page .creditos-container {
+    max-width: 1336px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+/* Introducción */
+
+.creditos-page .creditos-intro {
+    margin-bottom: 36px;
+}
+
+.creditos-page .creditos-intro h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--color-primary-dark);
+    margin-bottom: 15px;
+}
+
+.creditos-page .creditos-intro p {
+    line-height: 1.8;
+}
+
+/* Cuadrícula de tarjetas */
+
+.creditos-page .creditos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Tarjetas individuales */
+
+.creditos-page .credito-card {
+    min-width: 0;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+}
+
+/* Fotografías */
+
+.creditos-page .credito-card img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Logotipos institucionales */
+
+.creditos-page .credito-card img[src^="logo-"] {
+    object-fit: contain;
+    padding: 25px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Información de las imágenes */
+
+.creditos-page .credito-info {
+    padding: 24px;
+}
+
+.creditos-page .credito-info h2 {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: var(--color-primary-dark);
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.creditos-page .credito-info p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Enlaces */
+
+.creditos-page .credito-info a {
+    color: var(--color-brand-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.creditos-page .credito-info a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Botón de regreso */
+
+.creditos-page .creditos-regreso {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.creditos-page .creditos-regreso a {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.creditos-page .creditos-regreso a:hover {
+    background-color: var(--color-accent-teal);
+    color: var(--color-primary-dark);
+}
+
+/* Pie de página */
+
+.creditos-page .creditos-footer {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.creditos-page .creditos-footer p {
+    color: #ffffff;
+    margin: 5px 0;
+}
+
+/* Accesibilidad */
+
+.creditos-page a:focus-visible {
+    outline: 3px solid var(--color-sky-blue);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* Diseño responsivo para tabletas */
+
+@media (max-width: 991.98px) {
+
+    .creditos-page .creditos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Diseño responsivo para celulares */
+
+@media (max-width: 575.98px) {
+
+    .creditos-page .creditos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .creditos-page .creditos-container {
+        padding: 35px 16px;
+    }
+
+    .creditos-page .creditos-header {
+        padding: 40px 20px;
+    }
+
+    .creditos-page .credito-card img {
+        height: 220px;
+    }
+
+    .creditos-page .credito-info {
+        padding: 20px;
+    }
+
+}
+
+/* Reducción de animaciones */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .creditos-page .creditos-regreso a {
+        transition: none;
+    }
+
+}
