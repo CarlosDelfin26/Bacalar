@@ -9,7 +9,7 @@ class AdminAuthController extends Controller
     /**
      * Contraseña provisional configurada para acceso al panel administrativo.
      */
-    public const PROVISIONAL_PASSWORD = '301006';
+    public const PROVISIONAL_PASSWORD = '301008';
 
     /**
      * Muestra la pantalla de inicio de sesión del panel administrativo.

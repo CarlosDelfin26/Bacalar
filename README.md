@@ -2,7 +2,7 @@
 
 > **Objetivo de este documento:** explicar cómo está organizado el repositorio, cómo ejecutar el sitio, qué parte desarrolla cada integrante y qué reglas debemos seguir para evitar conflictos al trabajar en equipo.
 >
-> password para acceder a admin(provisional): 301006
+> password para acceder a admin(provisional): 301008
 
 ## 1. ¿Qué es Bacalar Tourism?
 
@@ -175,7 +175,7 @@ Este proyecto cuenta con backend en Laravel y frontend responsivo.
 
 - **Página pública:** `http://localhost:8000/`
 - **Panel de Administración:** `http://localhost:8000/admin`
-- password para acceder a admin(provisional): 301006
+- password para acceder a admin(provisional): 301008
 
 ## 9. Convenciones de código
 
