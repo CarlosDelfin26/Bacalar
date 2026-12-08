@@ -395,6 +395,121 @@
       </div>
     </section>
 
+    <!-- 3. GRID DE ADMINISTRACIÓN DE PÁGINAS DEL EQUIPO Y MÓDULOS (3 COLUMNAS) -->
+    <section class="admin-actions-grid" aria-label="Administración de páginas y módulos">
+
+      <!-- 1. Comunidades -->
+      <a href="{{ route('admin.pages.manage', 'comunidades') }}" class="admin-action-card">
+        <div class="action-icon-box color-emerald">
+          <i class="bi bi-people"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Comunidades</h2>
+          <p class="action-desc">Administra información, atractivos y experiencias de las comunidades de Bacalar.</p>
+        </div>
+      </a>
+
+      <!-- 2. Consejos y recomendaciones -->
+      <a href="{{ route('admin.pages.manage', 'consejos-recomendaciones') }}" class="admin-action-card">
+        <div class="action-icon-box color-sky">
+          <i class="bi bi-envelope"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Consejos y recomendaciones.</h2>
+          <p class="action-desc">Gestiona recomendaciones de viaje, emergencias y código de conducta.</p>
+        </div>
+      </a>
+
+      <!-- 3. Actividades Recreativas -->
+      <a href="{{ route('admin.pages.manage', 'actividades-recreativas') }}" class="admin-action-card">
+        <div class="action-icon-box color-teal">
+          <i class="bi bi-water"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Actividades Recreativas</h2>
+          <p class="action-desc">Administra cards y modales de subpáginas (náuticos, kayak, paddleboard, etc.).</p>
+        </div>
+      </a>
+
+      <!-- 4. Gastronomía -->
+      <a href="{{ route('admin.pages.manage', 'gastronomia') }}" class="admin-action-card">
+        <div class="action-icon-box color-slate">
+          <i class="bi bi-cup-hot"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Gastronomía</h2>
+          <p class="action-desc">Administra platillos típicos, cafeterías y contenido de la página gastronómica.</p>
+        </div>
+      </a>
+
+      <!-- 5. Compras y Souvenirs -->
+      <a href="{{ route('admin.pages.manage', 'compras-souvenirs') }}" class="admin-action-card">
+        <div class="action-icon-box color-rose">
+          <i class="bi bi-bag-check"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Compras y Souvenirs</h2>
+          <p class="action-desc">Gestiona catálogo de comercios locales, artesanías y recuerdos.</p>
+        </div>
+      </a>
+
+      <!-- 6. Cultura y tradiciones -->
+      <a href="{{ route('admin.pages.manage', 'cultura-tradiciones') }}" class="admin-action-card">
+        <div class="action-icon-box color-orange">
+          <i class="bi bi-bank"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Cultura y tradiciones</h2>
+          <p class="action-desc">Administra historia, festividades y patrimonio cultural del destino.</p>
+        </div>
+      </a>
+
+      <!-- 7. Gestión de Tours -->
+      <a href="#tours" class="admin-action-card">
+        <div class="action-icon-box color-indigo">
+          <i class="bi bi-flag"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Gestión de Tours</h2>
+          <p class="action-desc">Administra cards y modales de subpáginas (náuticos, ruinas, etc.).</p>
+        </div>
+      </a>
+
+      <!-- 8. Gestión de Hoteles -->
+      <a href="#hoteles" class="admin-action-card">
+        <div class="action-icon-box color-purple">
+          <i class="bi bi-door-open"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Gestión de Hoteles</h2>
+          <p class="action-desc">Administra tarifas, imágenes, puntuaciones y amenidades.</p>
+        </div>
+      </a>
+
+      <!-- 9. Galería de Imágenes -->
+      <a href="{{ route('admin.home.edit') }}" class="admin-action-card">
+        <div class="action-icon-box color-cyan">
+          <i class="bi bi-images"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Galería de Imágenes</h2>
+          <p class="action-desc">Sube y organiza material fotográfico de alta resolución.</p>
+        </div>
+      </a>
+
+      <!-- 10. Papelera de Reciclaje -->
+      <a href="#papelera" class="admin-action-card">
+        <div class="action-icon-box color-amber">
+          <i class="bi bi-trash3"></i>
+        </div>
+        <div class="action-content">
+          <h2 class="action-title">Papelera de Reciclaje</h2>
+          <p class="action-desc">Restauración y purga segura de elementos eliminados.</p>
+        </div>
+      </a>
+
+    </section>
+
   </main>
 
   <!-- Bootstrap 5.3 JavaScript Bundle -->

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\HomeEditorController;
+use App\Http\Controllers\Admin\SubpageController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Middleware\AdminAuthMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,9 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::put('/galeria/{galleryItem}', [HomeEditorController::class, 'updateGalleryItem'])->name('gallery.update');
         Route::delete('/galeria/{galleryItem}', [HomeEditorController::class, 'destroyGalleryItem'])->name('gallery.destroy');
     });
+
+    Route::get('/admin/paginas/{slug}', [SubpageController::class, 'show'])->name('admin.pages.manage');
+    Route::put('/admin/paginas/{slug}', [SubpageController::class, 'update'])->name('admin.pages.update');
 });
 
 // Rutas dinámicas para páginas del equipo (resources/views/pages/*.blade.php)

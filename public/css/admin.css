@@ -577,6 +577,79 @@ body.admin-body {
 .color-indigo { background-color: rgba(79, 70, 229, 0.12); color: #4f46e5; }
 
 /* ==========================================================================
+   GRID DE TARJETAS DE MÓDULOS Y PÁGINAS DEL EQUIPO (3 COLUMNAS)
+   ========================================================================== */
+.admin-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.admin-action-card {
+  background: var(--admin-card-bg);
+  border-radius: 16px;
+  box-shadow: var(--admin-card-shadow);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: var(--admin-transition);
+  min-height: 98px;
+}
+
+.admin-action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--admin-hover-shadow);
+}
+
+.action-icon-box {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.action-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.action-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--admin-text-main);
+  margin: 0 0 4px 0;
+}
+
+.action-desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--admin-text-muted);
+  margin: 0;
+}
+
+@media (max-width: 991.98px) {
+  .admin-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .admin-actions-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
    AJUSTES RESPONSIVOS Y VISTA MÓVIL OPTIMIZADA (FLUJO VERTICAL HACIA ABAJO)
    ========================================================================== */
 @media (max-width: 991.98px) {
