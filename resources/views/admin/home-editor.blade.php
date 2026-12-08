@@ -48,25 +48,29 @@
           <i class="bi bi-layout-text-window-reverse"></i>
           <span>Página Principal</span>
         </a>
-        <a href="{{ route('admin.index') }}#consejos" class="admin-nav-item">
+        <a href="{{ route('admin.pages.manage', 'comunidades') }}" class="admin-nav-item">
+          <i class="bi bi-people"></i>
+          <span>Comunidades</span>
+        </a>
+        <a href="{{ route('admin.pages.manage', 'consejos-recomendaciones') }}" class="admin-nav-item">
           <i class="bi bi-envelope"></i>
           <span>Consejos</span>
         </a>
-        <a href="{{ route('admin.index') }}#artesanias" class="admin-nav-item">
-          <i class="bi bi-brush"></i>
-          <span>Artesanías</span>
+        <a href="{{ route('admin.pages.manage', 'actividades-recreativas') }}" class="admin-nav-item">
+          <i class="bi bi-water"></i>
+          <span>Actividades</span>
         </a>
-        <a href="{{ route('admin.index') }}#galeria" class="admin-nav-item">
-          <i class="bi bi-images"></i>
-          <span>Galería</span>
+        <a href="{{ route('admin.pages.manage', 'gastronomia') }}" class="admin-nav-item">
+          <i class="bi bi-cup-hot"></i>
+          <span>Gastronomía</span>
         </a>
-        <a href="{{ route('admin.index') }}#tours" class="admin-nav-item">
-          <i class="bi bi-flag"></i>
-          <span>Tours</span>
+        <a href="{{ route('admin.pages.manage', 'compras-souvenirs') }}" class="admin-nav-item">
+          <i class="bi bi-bag-check"></i>
+          <span>Compras</span>
         </a>
-        <a href="{{ route('admin.index') }}#hoteles" class="admin-nav-item">
-          <i class="bi bi-building"></i>
-          <span>Hoteles</span>
+        <a href="{{ route('admin.pages.manage', 'cultura-tradiciones') }}" class="admin-nav-item">
+          <i class="bi bi-bank"></i>
+          <span>Cultura</span>
         </a>
       </div>
 
@@ -124,27 +128,31 @@
         </a>
       </div>
 
-      <div class="sidebar-heading">Módulos de Gestión</div>
+      <div class="sidebar-heading">Páginas Editables (CRUD)</div>
       <div class="sidebar-nav-list">
-        <a href="{{ route('admin.index') }}#tours" class="sidebar-nav-item">
-          <div class="sidebar-icon-box icon-dark-teal"><i class="bi bi-flag-fill"></i></div>
-          <span>Tours</span>
+        <a href="{{ route('admin.pages.manage', 'comunidades') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-emerald"><i class="bi bi-people-fill"></i></div>
+          <span>Comunidades</span>
         </a>
-        <a href="{{ route('admin.index') }}#consejos" class="sidebar-nav-item">
+        <a href="{{ route('admin.pages.manage', 'consejos-recomendaciones') }}" class="sidebar-nav-item">
           <div class="sidebar-icon-box icon-dark-sky"><i class="bi bi-envelope-fill"></i></div>
           <span>Consejos y recomendaciones</span>
         </a>
-        <a href="{{ route('admin.index') }}#hoteles" class="sidebar-nav-item">
-          <div class="sidebar-icon-box icon-dark-purple"><i class="bi bi-door-open-fill"></i></div>
-          <span>Hoteles</span>
+        <a href="{{ route('admin.pages.manage', 'actividades-recreativas') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-teal"><i class="bi bi-water"></i></div>
+          <span>Actividades Recreativas</span>
         </a>
-        <a href="{{ route('admin.index') }}#artesanias" class="sidebar-nav-item">
-          <div class="sidebar-icon-box icon-dark-amber"><i class="bi bi-palette-fill"></i></div>
-          <span>Artesanías</span>
+        <a href="{{ route('admin.pages.manage', 'gastronomia') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-slate"><i class="bi bi-cup-hot-fill"></i></div>
+          <span>Gastronomía</span>
         </a>
-        <a href="{{ route('admin.index') }}#galeria" class="sidebar-nav-item">
-          <div class="sidebar-icon-box icon-dark-cyan"><i class="bi bi-images"></i></div>
-          <span>Galería de Imágenes</span>
+        <a href="{{ route('admin.pages.manage', 'compras-souvenirs') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-rose"><i class="bi bi-bag-fill"></i></div>
+          <span>Compras y Souvenirs</span>
+        </a>
+        <a href="{{ route('admin.pages.manage', 'cultura-tradiciones') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-orange"><i class="bi bi-bank2"></i></div>
+          <span>Cultura y Tradiciones</span>
         </a>
       </div>
     </div>
@@ -174,7 +182,7 @@
           <span>Administrar Página Principal</span>
           <span class="admin-status-badge">
             <span class="admin-status-dot"></span>
-            {{ ($dbConnected ?? false) ? 'PostgreSQL conectado' : 'Maqueta modular (BD pendiente)' }}
+            {{ ($dbConnected ?? false) ? (strtoupper((string) config('database.default', 'sqlite')) . ' conectado') : 'Maqueta modular (BD pendiente)' }}
           </span>
         </h1>
         <p class="admin-header-sub">Gestiona textos, imágenes, enlaces y visibilidad de las secciones del Index.</p>
@@ -197,7 +205,7 @@
 
       <!-- Rail lateral de módulos (se convierte en barra horizontal en móvil/tablet) -->
       <aside class="mui-section-rail" aria-label="Secciones de la página principal">
-        <h2 class="mui-rail-title">Secciones del Index (10)</h2>
+        <h2 class="mui-rail-title">Secciones del Index (9)</h2>
         <div class="mui-rail-list" role="tablist">
           <button type="button" class="mui-rail-btn active" data-module="hero" role="tab" aria-selected="true">
             <span class="mui-rail-btn-left">
@@ -269,14 +277,6 @@
               <span>9. Guía y Mapa</span>
             </span>
             <span class="mui-rail-dot" data-dot="guia" title="Visible"></span>
-          </button>
-
-          <button type="button" class="mui-rail-btn" data-module="footer" role="tab" aria-selected="false">
-            <span class="mui-rail-btn-left">
-              <span class="mui-rail-icon color-slate"><i class="bi bi-layout-three-columns"></i></span>
-              <span>10. Footer y Redes</span>
-            </span>
-            <span class="mui-rail-dot" data-dot="footer" title="Visible"></span>
           </button>
         </div>
       </aside>
@@ -885,79 +885,6 @@
           </div>
         </div>
 
-        <!-- ================================================================
-             MÓDULO 10: FOOTER Y REDES SOCIALES
-             ================================================================ -->
-        @php $footerSec = $sections->get('footer'); @endphp
-        <div class="mui-module-panel" id="module-footer" data-section-slug="footer" data-section-name="Footer y Redes">
-          <div class="mui-card">
-            <div class="mui-card-header">
-              <div>
-                <h2 class="mui-card-title">
-                  <span class="mui-rail-icon color-slate"><i class="bi bi-layout-three-columns"></i></span>
-                  <span>Sección 10: Footer y Redes Sociales</span>
-                </h2>
-                <p class="mui-card-desc">Marca, lema, enlaces sociales y texto legal del pie de página.</p>
-              </div>
-              <label class="mui-switch-wrap form-check form-switch">
-                <input class="form-check-input js-module-toggle" type="checkbox" data-target="footer" {{ ($footerSec?->is_visible ?? true) ? 'checked' : '' }}>
-                <span>Visible</span>
-              </label>
-            </div>
-
-            <div class="row g-3">
-              <div class="col-12 col-md-4">
-                <div class="mui-field">
-                  <label class="mui-label">Marca</label>
-                  <input type="text" class="mui-input" data-field="title" value="{{ $footerSec?->title ?? 'Bacalar' }}">
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="mui-field">
-                  <label class="mui-label">Tagline</label>
-                  <input type="text" class="mui-input" data-field="eyebrow" value="{{ $footerSec?->eyebrow ?? 'Pueblo Mágico' }}">
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="mui-field">
-                  <label class="mui-label">Año legal</label>
-                  <input type="text" class="mui-input" data-content="year" value="{{ $footerSec?->content['year'] ?? '2026' }}">
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="mui-field">
-                  <label class="mui-label">Lema</label>
-                  <input type="text" class="mui-input" data-field="subtitle" value="{{ $footerSec?->subtitle ?? 'Siete colores, una historia viva.' }}">
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="mui-field">
-                  <label class="mui-label">Frase CTA superior</label>
-                  <input type="text" class="mui-input" data-content="cta_text" value="{{ $footerSec?->content['cta_text'] ?? 'Tu siguiente historia comienza frente a la laguna.' }}">
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="mui-field">
-                  <label class="mui-label">URL Instagram</label>
-                  <input type="url" class="mui-input" data-content="instagram_url" value="{{ $footerSec?->content['instagram_url'] ?? '#' }}" placeholder="https://instagram.com/...">
-                </div>
-              </div>
-              <div class="col-12 col-md-6">
-                <div class="mui-field">
-                  <label class="mui-label">URL X (Twitter)</label>
-                  <input type="url" class="mui-input" data-content="x_url" value="{{ $footerSec?->content['x_url'] ?? '#' }}" placeholder="https://x.com/...">
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="mui-field">
-                  <label class="mui-label">Texto legal / Créditos</label>
-                  <input type="text" class="mui-input" data-content="legal" value="{{ $footerSec?->content['legal'] ?? 'Bacalar Tourism. Proyecto realizado por estudiantes de la Universidad Politécnica de Bacalar.' }}">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </section>
     </div>
 
@@ -982,8 +909,16 @@
               <input type="text" id="crudFieldKicker" class="mui-input">
             </div>
             <div class="mui-field" id="crudImageWrap">
-              <label class="mui-label" for="crudFieldImage">Ruta de imagen</label>
-              <input type="text" id="crudFieldImage" class="mui-input" placeholder="img/...">
+              <label class="mui-label" for="crudFieldImage">Imagen (se convierte automáticamente a WebP)</label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="text" id="crudFieldImage" class="mui-input" placeholder="img/...">
+                <label class="btn-mui-tonal mb-0 text-nowrap" style="cursor: pointer;">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                  <span id="homeCrudImgBtnText">Subir</span>
+                  <input type="file" accept="image/*" class="d-none" id="homeCrudImgFile">
+                </label>
+              </div>
+              <div id="homeCrudImgStats" class="small text-success fw-semibold mt-1"></div>
             </div>
             <div class="mui-field" id="crudDescWrap">
               <label class="mui-label" for="crudFieldDesc">Descripción / Resumen</label>
@@ -1274,6 +1209,38 @@
           setTimeout(function () { window.location.reload(); }, 650);
         } catch (err) {
           showSnackbar(err.message);
+        }
+      });
+
+      // Subida y conversión automática a WebP en el modal del Home Editor
+      const homeImgFile = document.getElementById('homeCrudImgFile');
+      const homeImgBtnText = document.getElementById('homeCrudImgBtnText');
+      const homeImgStats = document.getElementById('homeCrudImgStats');
+      homeImgFile?.addEventListener('change', async function () {
+        const file = homeImgFile.files?.[0];
+        if (!file) return;
+        if (homeImgBtnText) homeImgBtnText.textContent = 'Optimizando...';
+        try {
+          const fd = new FormData();
+          fd.append('image', file);
+          fd.append('context', 'card');
+          const res = await fetch('/admin/pagina-principal/upload', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+            body: fd
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.message || 'No se pudo optimizar la imagen.');
+          document.getElementById('crudFieldImage').value = data.path;
+          if (homeImgStats) {
+            homeImgStats.textContent = `WebP · ${data.human_optimized} · ${data.width}×${data.height}` + (data.saved_percent > 0 ? ` (-${data.saved_percent}%)` : '');
+          }
+          showSnackbar(data.message || 'Imagen optimizada a WebP.');
+        } catch (err) {
+          showSnackbar(err.message);
+        } finally {
+          if (homeImgBtnText) homeImgBtnText.textContent = 'Subir';
+          homeImgFile.value = '';
         }
       });
 

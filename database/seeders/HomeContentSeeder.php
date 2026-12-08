@@ -118,22 +118,6 @@ class HomeContentSeeder extends Seeder
                 'is_visible' => true,
                 'sort_order' => 9,
             ],
-            [
-                'slug' => 'footer',
-                'name' => 'Footer y Redes',
-                'eyebrow' => 'Pueblo Mágico',
-                'title' => 'Bacalar',
-                'subtitle' => 'Siete colores, una historia viva.',
-                'content' => [
-                    'cta_text' => 'Tu siguiente historia comienza frente a la laguna.',
-                    'year' => '2026',
-                    'legal' => 'Bacalar Tourism. Proyecto realizado por estudiantes de la Universidad Politécnica de Bacalar.',
-                    'instagram_url' => '#',
-                    'x_url' => '#',
-                ],
-                'is_visible' => true,
-                'sort_order' => 10,
-            ],
         ];
 
         foreach ($sections as $section) {

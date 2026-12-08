@@ -8,6 +8,7 @@ use App\Models\GalleryItem;
 use App\Models\HomeSection;
 use App\Models\Monument;
 use App\Models\NavigationLink;
+use App\Services\ImageOptimizationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -384,6 +385,37 @@ class HomeEditorController extends Controller
             'ok' => true,
             'message' => 'Imagen "' . $title . '" eliminada de la galería.',
         ]);
+    }
+
+    /**
+     * Sube y convierte a WebP optimizado cualquier imagen para la página principal.
+     */
+    public function uploadImage(Request $request, ImageOptimizationService $optimizer): JsonResponse
+    {
+        $validated = $request->validate([
+            'image' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif,bmp,avif', 'max:15360'],
+            'context' => ['nullable', 'in:hero,card,modal,icon'],
+        ], [
+            'image.required' => 'Selecciona una imagen para subir.',
+            'image.image' => 'El archivo seleccionado debe ser una imagen válida.',
+            'image.mimes' => 'Formatos permitidos: JPG, PNG, WEBP, GIF, BMP o AVIF.',
+            'image.max' => 'La imagen original no debe superar 15 MB.',
+        ]);
+
+        try {
+            $result = $optimizer->storeAsOptimizedWebp(
+                $request->file('image'),
+                'home',
+                $validated['context'] ?? 'card'
+            );
+        } catch (\Throwable $e) {
+            return response()->json([
+                'ok' => false,
+                'message' => $e->getMessage() ?: 'No se pudo procesar y optimizar la imagen.',
+            ], 422);
+        }
+
+        return response()->json(['ok' => true] + $result, 201);
     }
 
     /**

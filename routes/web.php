@@ -53,10 +53,25 @@ Route::middleware(['admin.auth'])->group(function () {
         Route::post('/galeria', [HomeEditorController::class, 'storeGalleryItem'])->name('gallery.store');
         Route::put('/galeria/{galleryItem}', [HomeEditorController::class, 'updateGalleryItem'])->name('gallery.update');
         Route::delete('/galeria/{galleryItem}', [HomeEditorController::class, 'destroyGalleryItem'])->name('gallery.destroy');
+
+        Route::post('/upload', [HomeEditorController::class, 'uploadImage'])->name('upload');
     });
 
-    Route::get('/admin/paginas/{slug}', [SubpageController::class, 'show'])->name('admin.pages.manage');
-    Route::put('/admin/paginas/{slug}', [SubpageController::class, 'update'])->name('admin.pages.update');
+    Route::prefix('/admin/paginas/{slug}')->name('admin.pages.')->group(function () {
+        Route::get('/', [SubpageController::class, 'show'])->name('manage');
+        Route::put('/', [SubpageController::class, 'update'])->name('update');
+
+        Route::put('/secciones/{sectionSlug}', [SubpageController::class, 'updateSection'])->name('section.update');
+        Route::patch('/secciones/{sectionSlug}/visibilidad', [SubpageController::class, 'toggleSectionVisibility'])->name('section.visibility');
+
+        Route::post('/elementos/{collection}', [SubpageController::class, 'storeItem'])->name('items.store');
+        Route::put('/elementos/{item}', [SubpageController::class, 'updateItem'])->name('items.update');
+        Route::patch('/elementos/{item}/estado', [SubpageController::class, 'toggleItemActive'])->name('items.toggle');
+        Route::patch('/elementos/{item}/orden', [SubpageController::class, 'reorderItem'])->name('items.reorder');
+        Route::delete('/elementos/{item}', [SubpageController::class, 'destroyItem'])->name('items.destroy');
+
+        Route::post('/upload', [SubpageController::class, 'uploadImage'])->name('upload');
+    });
 });
 
 // Rutas dinámicas para páginas del equipo (resources/views/pages/*.blade.php)
@@ -66,6 +81,9 @@ Route::get('/pages/{page}', function (string $page) {
     $slug = str_replace('.html', '', $page);
 
     if ($slug === 'consejos-recomendaciones') {
+        if (view()->exists('pages.consejos-recomendaciones')) {
+            return view('pages.consejos-recomendaciones');
+        }
         $htmlPath = resource_path('views/pages/consejos_recomendaciones/consejos-recomendaciones.html');
         if (file_exists($htmlPath)) {
             return response()->file($htmlPath, ['Content-Type' => 'text/html; charset=UTF-8']);

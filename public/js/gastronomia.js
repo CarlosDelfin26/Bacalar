@@ -149,8 +149,15 @@ function loadGastronomiaImage(placeholder) {
     if (!filename) return;
 
     const base = gastronomiaImageBase.replace(/\/+$/, '');
-
-    const imageUrl = `${base}/${filename}`;
+    let imageUrl = '';
+    if (/^(https?:\/\/|\/|data:)/i.test(filename)) {
+        imageUrl = filename;
+    } else if (filename.includes('/')) {
+        const originBase = base.replace(/\/img\/gastronomia$/i, '');
+        imageUrl = `${originBase}/${filename.replace(/^\/+/, '')}`;
+    } else {
+        imageUrl = `${base}/${filename}`;
+    }
 
     // Crear una única solicitud por fotografía.
     if (!imageCache.has(imageUrl)) {

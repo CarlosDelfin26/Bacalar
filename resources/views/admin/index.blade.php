@@ -47,43 +47,31 @@
           <i class="bi bi-grid-fill"></i>
           <span>Dashboard</span>
         </a>
-        <a href="#consejos" class="admin-nav-item">
+        <a href="{{ route('admin.home.edit') }}" class="admin-nav-item">
+          <i class="bi bi-layout-text-window-reverse"></i>
+          <span>Página Principal</span>
+        </a>
+        <a href="{{ route('admin.pages.manage', 'comunidades') }}" class="admin-nav-item">
+          <i class="bi bi-people"></i>
+          <span>Comunidades</span>
+        </a>
+        <a href="{{ route('admin.pages.manage', 'consejos-recomendaciones') }}" class="admin-nav-item">
           <i class="bi bi-envelope"></i>
           <span>Consejos</span>
         </a>
-        <a href="#artesanias" class="admin-nav-item">
-          <i class="bi bi-brush"></i>
-          <span>Artesanías</span>
-        </a>
-        <a href="#galeria" class="admin-nav-item">
-          <i class="bi bi-images"></i>
-          <span>Galería</span>
-        </a>
-        <a href="#tours" class="admin-nav-item">
-          <i class="bi bi-flag"></i>
-          <span>Tours</span>
-        </a>
-        <a href="#hoteles" class="admin-nav-item">
-          <i class="bi bi-building"></i>
-          <span>Hoteles</span>
-        </a>
-        <a href="#actividades" class="admin-nav-item">
+        <a href="{{ route('admin.pages.manage', 'actividades-recreativas') }}" class="admin-nav-item">
           <i class="bi bi-water"></i>
           <span>Actividades Recreativas</span>
         </a>
-        <a href="#cultura" class="admin-nav-item">
+        <a href="{{ route('admin.pages.manage', 'cultura-tradiciones') }}" class="admin-nav-item">
           <i class="bi bi-bank"></i>
           <span>Cultura y Tradiciones</span>
         </a>
-        <a href="#gastronomia" class="admin-nav-item">
+        <a href="{{ route('admin.pages.manage', 'gastronomia') }}" class="admin-nav-item">
           <i class="bi bi-cup-hot"></i>
           <span>Gastronomía</span>
         </a>
-        <a href="#atractivos" class="admin-nav-item">
-          <i class="bi bi-geo-alt"></i>
-          <span>Atractivos turísticos</span>
-        </a>
-        <a href="#compras" class="admin-nav-item">
+        <a href="{{ route('admin.pages.manage', 'compras-souvenirs') }}" class="admin-nav-item">
           <i class="bi bi-bag-check"></i>
           <span>Compras y Souvenirs</span>
         </a>
@@ -156,93 +144,56 @@
       </div>
 
       <!-- Sección Módulos de Gestión -->
-      <div class="sidebar-heading">Módulos de Gestión</div>
+      <div class="sidebar-heading">Páginas Editables (CRUD)</div>
       <div class="sidebar-nav-list">
-        
-        <a href="#tours" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-teal">
-            <i class="bi bi-flag-fill"></i>
+        <a href="{{ route('admin.pages.manage', 'comunidades') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-emerald">
+            <i class="bi bi-people-fill"></i>
           </div>
-          <span>Tours</span>
+          <span>Comunidades</span>
         </a>
 
-        <a href="#consejos" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
+        <a href="{{ route('admin.pages.manage', 'consejos-recomendaciones') }}" class="sidebar-nav-item">
           <div class="sidebar-icon-box icon-dark-sky">
             <i class="bi bi-envelope-fill"></i>
           </div>
           <span>Consejos y recomendaciones</span>
         </a>
 
-        <a href="#hoteles" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-purple">
-            <i class="bi bi-door-open-fill"></i>
-          </div>
-          <span>Hoteles</span>
-        </a>
-
-        <a href="#artesanias" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-amber">
-            <i class="bi bi-palette-fill"></i>
-          </div>
-          <span>Artesanías</span>
-        </a>
-
-        <a href="#galeria" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-cyan">
-            <i class="bi bi-images"></i>
-          </div>
-          <span>Galería de Imágenes</span>
-        </a>
-
-        <a href="#actividades" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-sky">
+        <a href="{{ route('admin.pages.manage', 'actividades-recreativas') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-teal">
             <i class="bi bi-water"></i>
           </div>
           <span>Actividades Recreativas</span>
         </a>
 
-        <a href="#cultura" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-orange">
-            <i class="bi bi-bank2"></i>
-          </div>
-          <span>Cultura y Tradiciones</span>
-        </a>
-
-        <a href="#gastronomia" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
+        <a href="{{ route('admin.pages.manage', 'gastronomia') }}" class="sidebar-nav-item">
           <div class="sidebar-icon-box icon-dark-slate">
             <i class="bi bi-cup-hot-fill"></i>
           </div>
           <span>Gastronomía</span>
         </a>
 
-        <a href="#atractivos" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-indigo">
-            <i class="bi bi-geo-alt-fill"></i>
-          </div>
-          <span>Atractivos turísticos</span>
-        </a>
-
-        <a href="#compras" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
+        <a href="{{ route('admin.pages.manage', 'compras-souvenirs') }}" class="sidebar-nav-item">
           <div class="sidebar-icon-box icon-dark-rose">
             <i class="bi bi-bag-fill"></i>
           </div>
           <span>Compras y Souvenirs</span>
         </a>
 
-        <a href="#transportacion" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-emerald">
-            <i class="bi bi-truck-front-fill"></i>
+        <a href="{{ route('admin.pages.manage', 'cultura-tradiciones') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-orange">
+            <i class="bi bi-bank2"></i>
           </div>
-          <span>Transportación</span>
+          <span>Cultura y Tradiciones</span>
         </a>
 
-        <a href="#papelera" class="sidebar-nav-item" data-bs-dismiss="offcanvas">
-          <div class="sidebar-icon-box icon-dark-teal">
-            <i class="bi bi-trash3-fill"></i>
+        <a href="{{ route('admin.home.edit') }}" class="sidebar-nav-item">
+          <div class="sidebar-icon-box icon-dark-cyan">
+            <i class="bi bi-images"></i>
           </div>
-          <span>Papelera de Reciclaje</span>
+          <span>Galería de Imágenes</span>
         </a>
-
       </div>
 
     </div>
